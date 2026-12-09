@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de Miguel Trevor DONGMO NGOUGNI - Cybersécurité, Réseaux, Systèmes et GRC.">
+    <title>Miguel Trevor | Portfolio Cybersécurité</title>
+
+    <style>
+        :root {
+            --background: #080f1e;
+            --surface: #111c2e;
+            --accent: #38d9e8;
+            --text: #f1f5f9;
+            --muted: #a4b3c8;
+            --border: #24354c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
+        }
+
+        header {
+            background: #0c1525;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(
+                ellipse at top right,
+                #12304a,
+                #080f1e 65%
+            );
+            padding: 80px 8%;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: auto;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .hero-text {
+            max-width: 750px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 5vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        .hero h2 {
+            font-size: 23px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            font-size: 17px;
+        }
+
+        .profile-photo {
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 45px #38d9e822;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 7px;
+            font-weight: 600;
+            border: 1px solid var(--accent);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #080f1e;
+        }
+
+        .btn-secondary {
+            color: var(--accent);
+        }
+
+        section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 80px 6%;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 55px;
+            height: 3px;
+            background: var(--accent);
+            margin-top: 12px;
+        }
+
+        .about-text {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 950px;
+        }
+
+        .about-text p + p {
+            margin-top: 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 27px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card p, .card li {
+            color: var(--muted);
+        }
+
+        .card ul {
+            padding-left: 18px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 18px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #163047;
+            color: #8ceaf3;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .timeline {
+            border-left: 2px solid var(--accent);
+            padding-left: 28px;
+        }
+
+        .timeline-item {
+            margin-bottom: 32px;
+        }
+
+        .timeline-item h3 {
+            font-size: 21px;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+        }
+
+        .date {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .contact {
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 45px 25px;
+        }
+
+        .contact p {
+            color: var(--muted);
+        }
+
+        .contact .buttons {
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding: 25px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 35px;
+            }
+
+            .profile-photo {
+                width: 170px;
+                height: 170px;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            section {
+                padding: 50px 6%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .card {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="#accueil" class="logo">MTN.</a>
+
+            <div class="nav-links">
+                <a href="#accueil">Accueil</a>
+                <a href="#apropos">À propos</a>
+                <a href="#competences">Compétences</a>
+                <a href="#projets">Projets</a>
+                <a href="#formation">Formation</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="hero" id="accueil">
+            <div class="hero-content">
+
+                <div class="hero-text">
+
+                    <div class="eyebrow">
+                        Portfolio professionnel
+                    </div>
+
+                    <h1>
+                        Miguel Trevor<br>
+                        <span>DONGMO NGOUGNI</span>
+                    </h1>
+
+                    <h2>
+                        Master 2 — Cybersécurité,
+                        Réseaux &amp; Systèmes
+                    </h2>
+
+                    <p>
+                        Passionné par la sécurité des systèmes
+                        d'information, la protection des infrastructures
+                        et la gouvernance des risques numériques.
+                        Je développe mes compétences techniques
+                        et organisationnelles en cybersécurité.
+                    </p>
+
+                    <div class="buttons">
+
+                        <a href="#projets" class="btn btn-primary">
+                            Découvrir mes projets
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/miguel-trevor-ngougni"
+                           class="btn btn-secondary">
+                            LinkedIn
+                        </a>
+
+                        <a href="https://github.com/Miguel-ngougni"
+                           class="btn btn-secondary">
+                            GitHub
+                        </a>
+
+                    </div>
+                </div>
+
+                <img
+                    src="https://github.com/Miguel-ngougni.png"
+                    alt="Portrait de Miguel Trevor DONGMO NGOUGNI"
+                    class="profile-photo"
+                    width="240"
+                    height="240"
+                >
+
+            </div>
+        </div>
+
+        <section id="apropos">
+
+            <h2 class="section-title">À propos de moi</h2>
+
+            <div class="about-text">
+
+                <p>
+                    Étudiant en Master 2 Cybersécurité,
+                    Réseaux et Systèmes à IRIS Paris,
+                    je m'intéresse particulièrement à la
+                    sécurisation des infrastructures informatiques,
+                    à la gestion des risques et à la protection
+                    des systèmes d'information.
+                </p>
+
+                <p>
+                    Issu d'une formation en développement Full-Stack,
+                    je souhaite associer mes connaissances en
+                    développement informatique à une approche
+                    technique et organisationnelle de la cybersécurité.
+                </p>
+
+                <p>
+                    Mon objectif est de contribuer à la protection
+                    des organisations, à l'amélioration de leur
+                    sécurité et à la maîtrise de leurs risques numériques.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section id="competences">
+
+            <h2 class="section-title">
+                Compétences et domaines de progression
+            </h2>
+
+            <div class="grid">
+
+                <article class="card">
+                    <h3>Cybersécurité</h3>
+                    <ul>
+                        <li>Sécurité des systèmes d'information</li>
+                        <li>Analyse des vulnérabilités</li>
+                        <li>Principes de sécurité CIA</li>
+                        <li>Sécurité applicative</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Réseaux</h3>
+                    <ul>
+                        <li>TCP/IP et modèle OSI</li>
+                        <li>Adressage IP et sous-réseaux</li>
+                        <li>Routage et segmentation</li>
+                        <li>Pare-feu et pfSense</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Systèmes</h3>
+                    <ul>
+                        <li>Linux et Windows</li>
+                        <li>Administration système</li>
+                        <li>SSH et gestion des permissions</li>
+                        <li>Virtualisation et VMware</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Gouvernance, Risques et Conformité</h3>
+                    <ul>
+                        <li>Gestion des risques SI</li>
+                        <li>Découverte de la norme ISO 27001</li>
+                        <li>Découverte de la méthode EBIOS RM</li>
+                        <li>Politiques de sécurité et conformité</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Supervision et sécurité</h3>
+                    <ul>
+                        <li>Découverte des solutions SIEM</li>
+                        <li>Wazuh</li>
+                        <li>Analyse des journaux</li>
+                        <li>Détection des incidents</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Développement et outils</h3>
+                    <ul>
+                        <li>Git et GitHub</li>
+                        <li>HTML, CSS et JavaScript</li>
+                        <li>SQL et bases de données</li>
+                        <li>API REST et développement web</li>
+                    </ul>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="projets">
+
+            <h2 class="section-title">Mes projets</h2>
+
+            <div class="grid">
+
+                <article class="card">
+                    <span class="tag">À documenter</span>
+                    <h3>Sécurisation Linux</h3>
+                    <p>
+                        Travaux pratiques portant sur la sécurisation
+                        des accès SSH, la gestion des permissions
+                        et la protection d'un serveur Linux.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <span class="tag">À documenter</span>
+                    <h3>Sécurité réseau — pfSense</h3>
+                    <p>
+                        Travaux pratiques autour de la configuration
+                        d'un pare-feu, du filtrage réseau et de
+                        la protection des infrastructures.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <span class="tag">À documenter</span>
+                    <h3>SIEM — Wazuh</h3>
+                    <p>
+                        Étude de la supervision de sécurité,
+                        de la centralisation des journaux
+                        et de la détection des événements.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <span class="tag">Projet prévu</span>
+                    <h3>Analyse des risques SI</h3>
+                    <p>
+                        Identification des actifs, des menaces
+                        et des risques, puis définition
+                        de mesures de traitement.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <span class="tag">Publié sur GitHub</span>
+                    <h3>FoodShare</h3>
+                    <p>
+                        Application web de partage alimentaire
+                        développée avec ASP.NET Core MVC,
+                        C#, .NET et SQL.
+                    </p>
+
+                    <a href="https://github.com/Miguel-ngougni/Foods-Share-Master">
+                        Consulter le projet sur GitHub →
+                    </a>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="formation">
+
+            <h2 class="section-title">Formation</h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <span class="date">2026 – 2027</span>
+                    <h3>Master 2 — Cybersécurité, Réseaux &amp; Systèmes</h3>
+                    <p>IRIS Paris — En cours</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="date">2025 – 2026</span>
+                    <h3>Mastère 1 — Expert IT, Réseaux &amp; Sécurité</h3>
+                    <p>IRIS Paris</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="date">2024 – 2025</span>
+                    <h3>Bachelor Développement Full-Stack</h3>
+                    <p>IRIS Paris</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="contact">
+
+            <h2 class="section-title">Contact</h2>
+
+            <div class="contact">
+
+                <h3>Échangeons sur vos projets en cybersécurité.</h3>
+
+                <p>
+                    Paris, France — Mobilité : Toute la France
+                </p>
+
+                <div class="buttons">
+
+                    <a href="https://www.linkedin.com/in/miguel-trevor-ngougni"
+                       class="btn btn-primary">
+                        Me contacter sur LinkedIn
+                    </a>
+
+                    <a href="https://github.com/Miguel-ngougni"
+                       class="btn btn-secondary">
+                        Consulter mon GitHub
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Miguel Trevor DONGMO NGOUGNI.
+        Tous droits réservés.
+    </footer>
+
+</body>
+</html>
